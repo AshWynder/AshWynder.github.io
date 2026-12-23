@@ -1,4 +1,5 @@
 # Builds web/ and publishes it to GitHub Pages on every push to the redesign branch.
+# In MidoriCapital's repository that is midoricapital.uk; in the fork it is the preview.
 name: Deploy site
 
 on:
@@ -15,9 +16,6 @@ concurrency:
 
 jobs:
   build:
-    # Only the preview fork publishes, so the original repository can hold this branch
-    # without touching midoricapital.uk. Remove this line to publish from there.
-    if: github.repository_owner == 'AshWynder'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -40,8 +38,8 @@ jobs:
         env:
           # The address this copy is served from.
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
-          # Asks search engines not to list this copy. Remove this line at launch.
-          NEXT_PUBLIC_PREVIEW: 'true'
+          # True only on the preview fork: asks search engines not to list that copy.
+          NEXT_PUBLIC_PREVIEW: ${{ github.repository_owner == 'AshWynder' }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web/out
