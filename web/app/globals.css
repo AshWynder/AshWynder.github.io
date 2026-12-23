@@ -1,0 +1,300 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --paper: #f5f2ea;
+  --leaf: #fbf9f4;
+  --ink: #18211c;
+  --quiet: #56615a;
+  --rule: #d8d5c8;
+  --sage: #a9b7aa;
+  --forest: #174a33;
+  --on-forest: #fbf9f4;
+  --gain: #0b7d50;
+  --loss: #b5821a;
+  --series-1: #174a33;
+  --series-2: #94600f;
+  --series-3: #03291a;
+  --series-4: #8a3a40;
+  --series-5: #2f78b7;
+  --series-6: #c8642a;
+  --series-rest: #737c76;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #111a15;
+  --leaf: #18231d;
+  --ink: #ece8dc;
+  --quiet: #a5b0a7;
+  --rule: #2d3a32;
+  --sage: #44564a;
+  --forest: #cfe0d2;
+  --on-forest: #111a15;
+  --gain: #2e9e6b;
+  --loss: #bd8f2e;
+  --series-1: #2e9e6b;
+  --series-2: #bd8f2e;
+  --series-3: #a9d6bd;
+  --series-4: #c0626c;
+  --series-5: #4a90d0;
+  --series-6: #d9763a;
+  --series-rest: #7c877f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-leaf: var(--leaf);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-rule: var(--rule);
+  --color-sage: var(--sage);
+  --color-forest: var(--forest);
+  --color-on-forest: var(--on-forest);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-caslon-display), 'Times New Roman', serif;
+  --font-serif: var(--font-caslon-text), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-paper font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  label:has(input[type='radio']) {
+    cursor: pointer;
+  }
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus, var(--forest));
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--forest);
+    color: var(--on-forest);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: calc(1280px + 6rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-size: clamp(2.875rem, 6.9vw, 6.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@utility heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 3.8vw, 3.375rem);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+}
+
+/* Underline that thickens on hover, for links inside or beside text. */
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 150ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Stretches a title link over its card; the card needs `group` and `relative`. */
+@utility card-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color 150ms;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .group:hover & {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Photographs are set in monochrome, so unrelated pictures read as one set in both themes. */
+@utility photo {
+  filter: grayscale(1) contrast(1.04);
+}
+
+/*
+ * Company logos in slanted tiles that share their edges. A tile is as wide as its
+ * square logo plus a slant at each end, so the slant never cuts into the logo.
+ */
+.marquee-window {
+  --tile: 4rem;
+  --slant: 1rem;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+@media (width >= 40rem) {
+  .marquee-window {
+    --tile: 4.5rem;
+    --slant: 1.125rem;
+  }
+}
+.logo-tile {
+  flex: none;
+  width: calc(var(--tile) + var(--slant) * 2);
+  height: var(--tile);
+  /* One extra pixel of overlap hides the seam between neighbours. */
+  margin-right: calc(var(--slant) * -1 - 1px);
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+/* Two identical rows slide by exactly one row, then start again. */
+.marquee {
+  animation: marquee 70s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-window {
+    border: 0;
+    mask-image: none;
+  }
+  .marquee {
+    width: auto;
+    animation: none;
+  }
+  .marquee-row {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+    padding-right: calc(var(--slant) + 1px);
+  }
+  .marquee-copy {
+    display: none;
+  }
+}
+/* Each inked vein is a dash along its path, drawn from the midrib outwards. */
+.vein {
+  stroke-dasharray: var(--ink-length) 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vein {
+    animation: ink 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(150ms + var(--order) * 26ms);
+  }
+}
+@keyframes ink {
+  from {
+    stroke-dasharray: 0 2;
+  }
+}
+
+/*
+ * Stat cards. Before a card is seen its figure and drawing are held back, but only
+ * where scripts run and motion is welcome. The figure shows anyway after three
+ * seconds, in case the script never arrives.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-stat='waiting'] .stat-value {
+    animation: hold 3s step-end;
+  }
+  .stat-mark {
+    transition: 600ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--order, 0) * 22ms);
+    transition-property: transform, opacity, clip-path;
+  }
+  .stat-rise {
+    transform-origin: bottom;
+  }
+  .stat-rise.origin-top {
+    transform-origin: top;
+  }
+  .bar-grow {
+    animation: grow 650ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--order) * 45ms) backwards;
+  }
+  [data-stat]:not([data-seen]) .bar-grow {
+    animation: none;
+    transform: scaleY(0);
+  }
+  [data-stat]:not([data-seen]) .stat-grow-x {
+    transform: scaleX(0);
+  }
+  .stat-wipe {
+    clip-path: inset(0);
+    transition-duration: 1400ms;
+  }
+  [data-stat]:not([data-seen]) .stat-rise {
+    transform: scaleY(0);
+  }
+  [data-stat]:not([data-seen]) .stat-fade {
+    opacity: 0;
+  }
+  [data-stat]:not([data-seen]) .stat-wipe {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@media print {
+  .stat-mark {
+    transition: none;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes hold {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Journal entries open with the browser's own disclosure widget. */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
