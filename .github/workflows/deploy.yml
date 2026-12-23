@@ -15,6 +15,9 @@ concurrency:
 
 jobs:
   build:
+    # Only the preview fork publishes, so the original repository can hold this branch
+    # without touching midoricapital.uk. Remove this line to publish from there.
+    if: github.repository_owner == 'AshWynder'
     runs-on: ubuntu-latest
     permissions:
       contents: read
