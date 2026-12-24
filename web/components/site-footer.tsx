@@ -32,7 +32,8 @@ export function SiteFooter() {
             <p className="font-serif text-[1.1875rem] leading-snug">{site.name}</p>
             <p className="mt-2 max-w-[80ch] text-sm text-quiet">
               Midori Capital, London. Nothing on this site is investment advice. CFDs are complex
-              instruments, and your capital is at risk.
+              instruments, and your capital is at risk. Some links on this site are affiliate links; we
+              may earn a commission if you open an account through them, at no extra cost to you.
             </p>
           </div>
           <div className="shrink-0 text-[0.9375rem]">

@@ -13,6 +13,8 @@ export const site = {
   etoro: 'https://www.etoro.com/people/midoricapital',
 }
 
+export { partnerRiskWarning, plus500 } from './partners'
+
 export const navigation = [
   { label: 'Strategy', href: '/strategy' },
   { label: 'Performance', href: '/performance' },
