@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 type TagProps = {
   tone: 'gain' | 'loss' | 'neutral'
@@ -6,11 +6,12 @@ type TagProps = {
   square?: boolean
   children: ReactNode
   className?: string
+  style?: CSSProperties
 }
 
 /** A small tinted label: green for `gain`, brass for `loss`. */
-export function Tag({ tone, square = false, children, className = '' }: TagProps) {
-  const style =
+export function Tag({ tone, square = false, children, className = '', style }: TagProps) {
+  const colors =
     tone === 'neutral'
       ? { background: 'color-mix(in oklab, var(--rule) 55%, var(--leaf))', color: 'var(--ink)' }
       : {
@@ -20,7 +21,7 @@ export function Tag({ tone, square = false, children, className = '' }: TagProps
   return (
     <span
       className={`inline-flex items-center gap-1.5 px-2 text-[0.8125rem] font-semibold leading-normal ${square ? 'rounded-[4px]' : 'rounded-full'} ${className}`}
-      style={style}
+      style={{ ...colors, ...style }}
     >
       {children}
     </span>

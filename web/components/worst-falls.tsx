@@ -1,8 +1,6 @@
-'use client'
-
-import { type CSSProperties, useRef } from 'react'
+import type { CSSProperties } from 'react'
 import { percent } from '@/lib/format'
-import { useSeen } from '@/lib/use-seen'
+import { Reveal } from './reveal'
 import { lossText, tableHead, TableFrame } from './table-frame'
 import { Tag } from './tag'
 
@@ -11,19 +9,14 @@ type WorstFallsProps = {
   falls: { depth: number; high: string; low: string; recovered: string; monthsToRecover: number | null }[]
 }
 
+const order = (index: number) => ({ '--order': index }) as CSSProperties
+
 /** The deepest falls on record and how long each took to win back. Bars are drawn against the deepest. */
 export function WorstFalls({ falls }: WorstFallsProps) {
-  const root = useRef<HTMLDivElement>(null)
-  const seen = useSeen(root)
   const deepest = falls[0].depth
 
   return (
-    <div
-      ref={root}
-      data-stat="ready"
-      data-seen={seen || undefined}
-      className="bg-paper rounded-lg border border-rule p-5 max-sm:-mx-3 max-sm:px-3 sm:p-6"
-    >
+    <Reveal className="rounded-lg border border-rule bg-paper p-5 max-sm:-mx-3 max-sm:px-3 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="font-serif text-2xl leading-snug">The worst falls</h2>
@@ -54,7 +47,7 @@ export function WorstFalls({ falls }: WorstFallsProps) {
           </thead>
           <tbody className="sm:font-mono">
             {falls.map((fall, index) => (
-              <tr key={fall.low} className="border-b border-rule">
+              <tr key={fall.low} className="stat-mark stat-fade border-b border-rule" style={order(index * 12)}>
                 <th scope="row" className="py-3 pl-2.5 pr-2 text-left font-semibold sm:pl-4 sm:pr-4" style={lossText}>
                   {percent(fall.depth)}
                   <span
@@ -63,7 +56,7 @@ export function WorstFalls({ falls }: WorstFallsProps) {
                   >
                     <span
                       className="stat-mark stat-wipe block h-full rounded-full bg-loss"
-                      style={{ width: `${(fall.depth / deepest) * 100}%`, '--order': index * 6 } as CSSProperties}
+                      style={{ ...order(index * 12 + 6), width: `${(fall.depth / deepest) * 100}%` }}
                     />
                   </span>
                 </th>
@@ -73,7 +66,7 @@ export function WorstFalls({ falls }: WorstFallsProps) {
                   <span className="inline-flex flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-2">
                     {fall.recovered}
                     {fall.monthsToRecover !== null && (
-                      <Tag tone="gain" square>
+                      <Tag tone="gain" square className="stat-mark stat-fade" style={order(index * 12 + 45)}>
                         <span aria-hidden="true">{fall.monthsToRecover}m</span>
                         <span className="sr-only">
                           , {fall.monthsToRecover} {fall.monthsToRecover === 1 ? 'month' : 'months'} after the low
@@ -87,6 +80,6 @@ export function WorstFalls({ falls }: WorstFallsProps) {
           </tbody>
         </table>
       </TableFrame>
-    </div>
+    </Reveal>
   )
 }
