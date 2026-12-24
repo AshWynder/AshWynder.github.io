@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Allocation } from '@/components/allocation'
+import { Comparison } from '@/components/comparison'
 import { DataNote } from '@/components/data-note'
 import { InvestBand } from '@/components/invest-band'
 import { MonthlyReturns } from '@/components/monthly-returns'
@@ -9,6 +10,7 @@ import { TradeStats } from '@/components/trade-stats'
 import { Trades } from '@/components/trades'
 import { WorstFalls } from '@/components/worst-falls'
 import { allocation, monthlyReturns, trades } from '@/data/performance'
+import { comparison } from '@/lib/comparison'
 import { recordStart, worstFalls } from '@/lib/performance'
 
 export const metadata: Metadata = {
@@ -47,7 +49,8 @@ export default function PerformancePage() {
 
       <div className="border-y border-rule bg-leaf py-16 lg:py-24">
         <div className="shell">
-          <div className="grid-12 gap-y-16">
+          <Comparison {...comparison} />
+          <div className="grid-12 mt-16 gap-y-16 border-t border-rule pt-16">
             <div className={`col-span-12 ${allocation ? 'lg:col-span-7' : ''}`}>
               <MonthlyReturns returns={monthlyReturns} />
             </div>

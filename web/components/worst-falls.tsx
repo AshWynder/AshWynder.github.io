@@ -3,14 +3,13 @@
 import { type CSSProperties, useRef } from 'react'
 import { percent } from '@/lib/format'
 import { useSeen } from '@/lib/use-seen'
+import { lossText, tableHead, TableFrame } from './table-frame'
 import { Tag } from './tag'
 
 type WorstFallsProps = {
   /** Deepest first. */
   falls: { depth: number; high: string; low: string; recovered: string; monthsToRecover: number | null }[]
 }
-
-const lossText = { color: 'color-mix(in oklab, var(--loss) 62%, var(--ink))' }
 
 /** The deepest falls on record and how long each took to win back. Bars are drawn against the deepest. */
 export function WorstFalls({ falls }: WorstFallsProps) {
@@ -23,7 +22,7 @@ export function WorstFalls({ falls }: WorstFallsProps) {
       ref={root}
       data-stat="ready"
       data-seen={seen || undefined}
-      className="card-wash rounded-lg border border-rule p-5 max-sm:-mx-3 max-sm:px-3 sm:p-6"
+      className="bg-paper rounded-lg border border-rule p-5 max-sm:-mx-3 max-sm:px-3 sm:p-6"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -39,11 +38,14 @@ export function WorstFalls({ falls }: WorstFallsProps) {
         </Tag>
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-md border border-rule bg-[color-mix(in_oklab,var(--leaf)_78%,transparent)]">
+      <TableFrame
+        className="mt-6"
+        note="Measured between month ends. Falls within a month can be deeper. Green tags count the months from low to recovery."
+      >
         <table className="w-full whitespace-nowrap text-[0.8125rem] tabular-nums max-[359px]:text-xs sm:text-sm">
           <caption className="sr-only">The deepest falls between month ends, deepest first</caption>
           <thead>
-            <tr className="border-b border-rule bg-[color-mix(in_oklab,var(--sage)_14%,transparent)] text-left">
+            <tr className={`${tableHead} text-left`}>
               <th scope="col" className="py-2.5 pl-2.5 pr-2 font-semibold sm:pl-4 sm:pr-4 xl:w-[32%]">Fall</th>
               <th scope="col" className="py-2.5 pr-2 font-semibold">High</th>
               <th scope="col" className="py-2.5 pr-2 font-semibold">Low</th>
@@ -84,10 +86,7 @@ export function WorstFalls({ falls }: WorstFallsProps) {
             ))}
           </tbody>
         </table>
-        <p className="bg-[color-mix(in_oklab,var(--sage)_14%,transparent)] px-2.5 py-2.5 text-[0.8125rem] leading-snug text-quiet sm:px-4">
-          Measured between month ends. Falls within a month can be deeper. Green tags count the months from low to recovery.
-        </p>
-      </div>
+      </TableFrame>
     </div>
   )
 }

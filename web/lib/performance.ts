@@ -6,13 +6,13 @@ export const years = Object.keys(monthlyReturns).map(Number).sort((a, b) => a - 
 export const latestYear = years[years.length - 1]
 export const allMonths = years.flatMap((year) => monthlyReturns[year]).filter(isReturn)
 
-const firstMonth = monthlyReturns[years[0]].findIndex(isReturn)
+export const firstMonth = monthlyReturns[years[0]].findIndex(isReturn)
 
 /** The first month on record, e.g. "June 2020". */
 export const recordStart = `${MONTHS[firstMonth]} ${years[0]}`
 
 /** Running total in percent, starting from zero. */
-const runningTotal = (returns: number[]) => [0, ...returns.map((_, index) => compound(returns.slice(0, index + 1)))]
+export const runningTotal = (returns: number[]) => [0, ...returns.map((_, index) => compound(returns.slice(0, index + 1)))]
 
 const lastTwoYears = allMonths.slice(-24)
 const lastFiveYears = allMonths.slice(-60)
