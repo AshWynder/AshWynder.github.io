@@ -17,7 +17,16 @@ export const asOf: Record<GroupName, string | null> = {
 }
 
 export const monthlyReturns = monthly.years
-export const { riskScore, profitableWeeks, tradesLast12Months, averageHoldingMonths, largestDropPastYear } = stats
+export const {
+  riskScore,
+  profitableWeeks,
+  tradesLast12Months,
+  profitableTrades,
+  averageProfit,
+  averageLoss,
+  averageHoldingMonths,
+  largestDropPastYear,
+} = stats
 export const marketsHeld = portfolio?.marketsHeld ?? null
 export const trades = checked.trades && [...checked.trades.latest].sort((a, b) => b.closed.localeCompare(a.closed))
 

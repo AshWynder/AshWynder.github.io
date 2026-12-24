@@ -5,9 +5,11 @@ import { InvestBand } from '@/components/invest-band'
 import { MonthlyReturns } from '@/components/monthly-returns'
 import { PageHeader } from '@/components/page-header'
 import { PerformanceStats } from '@/components/performance-stats'
+import { TradeStats } from '@/components/trade-stats'
 import { Trades } from '@/components/trades'
+import { WorstFalls } from '@/components/worst-falls'
 import { allocation, monthlyReturns, trades } from '@/data/performance'
-import { recordStart } from '@/lib/performance'
+import { recordStart, worstFalls } from '@/lib/performance'
 
 export const metadata: Metadata = {
   title: 'Performance',
@@ -30,8 +32,8 @@ export default function PerformancePage() {
         note={
           <DataNote
             groups={{
-              monthly: ['returns'],
-              stats: ['risk score', 'profitable weeks', 'largest drop'],
+              monthly: ['returns', 'worst falls'],
+              stats: ['risk score', 'profitable weeks', 'largest drop', 'trade results'],
               portfolio: ['allocation'],
               trades: ['trades'],
             }}
@@ -40,7 +42,7 @@ export default function PerformancePage() {
       />
 
       <section aria-label="Headline figures" className="shell py-10 [--card:var(--leaf)] lg:py-16">
-        <PerformanceStats showDrop />
+        <PerformanceStats detailed />
       </section>
 
       <div className="border-y border-rule bg-leaf py-16 lg:py-24">
@@ -54,6 +56,14 @@ export default function PerformancePage() {
                 <Allocation items={allocation} />
               </div>
             )}
+            {worstFalls.length > 0 && (
+              <div className="col-span-12 lg:col-span-6">
+                <WorstFalls falls={worstFalls} />
+              </div>
+            )}
+            <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+              <TradeStats />
+            </div>
           </div>
           <p className="mt-14 max-w-[72ch] border-t border-rule pt-6 text-sm text-quiet">
             Past performance does not predict future results. Your capital is at risk, and a copied

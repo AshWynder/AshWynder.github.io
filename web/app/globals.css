@@ -157,6 +157,15 @@
   }
 }
 
+/* A faint blue and lilac light from the top left corner of a card. */
+@utility card-wash {
+  background:
+    radial-gradient(60% 45% at 0% 0%, color-mix(in oklab, #3f9bc4 19%, transparent), transparent),
+    radial-gradient(45% 30% at 38% 0%, color-mix(in oklab, #7a6fe0 12%, transparent), transparent),
+    radial-gradient(30% 90% at 0% 60%, color-mix(in oklab, #8f6fe0 20%, transparent), transparent),
+    var(--paper);
+}
+
 /* Photographs are set in monochrome, so unrelated pictures read as one set in both themes. */
 @utility photo {
   filter: grayscale(1) contrast(1.04);

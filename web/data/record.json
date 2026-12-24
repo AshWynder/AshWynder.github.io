@@ -16,6 +16,9 @@
     "riskScore": 6,
     "profitableWeeks": 66.07,
     "tradesLast12Months": 192,
+    "profitableTrades": 60.94,
+    "averageProfit": 24.13,
+    "averageLoss": -39.17,
     "averageHoldingMonths": 15.5,
     "largestDropPastYear": -44.2
   },

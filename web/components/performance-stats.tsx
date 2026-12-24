@@ -1,14 +1,15 @@
 import { largestDropPastYear } from '@/data/performance'
-import { headline } from '@/lib/performance'
+import { headline, longTerm } from '@/lib/performance'
 import { StatCard } from './stat-card'
 import { Blocks, Drop, GrowthLine, MonthBars, Split } from './stat-drawings'
 
 /**
- * The headline figures as counted cards, with the largest drop where there is room. Always show a <DataNote /> beside
- * them, and set `--card` to a surface that differs from the background.
+ * The headline figures as counted cards, with the longer returns and the largest drop when `detailed`.
+ * Always show a <DataNote /> beside them, and set `--card` to a surface that differs from the background.
  */
-export function PerformanceStats({ showDrop = false }: { showDrop?: boolean }) {
+export function PerformanceStats({ detailed = false }: { detailed?: boolean }) {
   const { thisYear, twoYears, risk, weeks } = headline
+  const { fiveYears, sinceStart } = longTerm
   return (
     <dl className="grid gap-3 sm:gap-4 lg:grid-cols-12">
       <StatCard
@@ -47,18 +48,44 @@ export function PerformanceStats({ showDrop = false }: { showDrop?: boolean }) {
       <StatCard label={weeks.label} value={weeks.value} suffix="%" note={weeks.note} className="lg:col-span-5">
         <Split share={weeks.value} />
       </StatCard>
-      {showDrop && (
-        <StatCard
-          label="Largest drop"
-          value={largestDropPastYear}
-          decimals={1}
-          signed
-          suffix="%"
-          note="From a high to a low, in the past year"
-          className="lg:col-span-12"
-        >
-          <Drop lost={Math.abs(largestDropPastYear)} />
-        </StatCard>
+      {detailed && (
+        <>
+          <StatCard
+            tone="forest"
+            label={fiveYears.label}
+            value={fiveYears.value}
+            decimals={1}
+            signed
+            suffix="%"
+            note={fiveYears.note}
+            className="lg:col-span-5"
+          >
+            <GrowthLine path={fiveYears.path} />
+          </StatCard>
+          <StatCard
+            tone="forest"
+            label={sinceStart.label}
+            value={sinceStart.value}
+            decimals={1}
+            signed
+            suffix="%"
+            note={sinceStart.note}
+            className="lg:col-span-7"
+          >
+            <GrowthLine path={sinceStart.path} />
+          </StatCard>
+          <StatCard
+            label="Largest drop"
+            value={largestDropPastYear}
+            decimals={1}
+            signed
+            suffix="%"
+            note="In the past year, counting daily moves"
+            className="lg:col-span-12"
+          >
+            <Drop lost={Math.abs(largestDropPastYear)} />
+          </StatCard>
+        </>
       )}
     </dl>
   )

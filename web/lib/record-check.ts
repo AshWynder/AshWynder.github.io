@@ -33,6 +33,12 @@ export type Stats = {
   riskScore: number
   profitableWeeks: number
   tradesLast12Months: number
+  /** Percent of those trades that closed at a profit. */
+  profitableTrades: number
+  /** Percent, for the average winning trade. */
+  averageProfit: number
+  /** Percent, below zero, for the average losing trade. */
+  averageLoss: number
   averageHoldingMonths: number
   /** Percent, below zero: eToro's yearly maximum drawdown. */
   largestDropPastYear: number
@@ -135,6 +141,9 @@ function checkStats(group: Fields) {
   number(group.riskScore, 'stats.riskScore', 1, 10, true)
   number(group.profitableWeeks, 'stats.profitableWeeks', 0, 100)
   number(group.tradesLast12Months, 'stats.tradesLast12Months', 0, 100000, true)
+  number(group.profitableTrades, 'stats.profitableTrades', 0, 100)
+  number(group.averageProfit, 'stats.averageProfit', 0, 100000)
+  number(group.averageLoss, 'stats.averageLoss', -1000, 0)
   number(group.averageHoldingMonths, 'stats.averageHoldingMonths', 0, 1200)
   number(group.largestDropPastYear, 'stats.largestDropPastYear', -100, 0)
 }
@@ -174,7 +183,16 @@ function checkTrades(group: Fields, asOf: string) {
 const groups = {
   monthly: { keys: ['years'], check: checkMonthly },
   stats: {
-    keys: ['riskScore', 'profitableWeeks', 'tradesLast12Months', 'averageHoldingMonths', 'largestDropPastYear'],
+    keys: [
+      'riskScore',
+      'profitableWeeks',
+      'tradesLast12Months',
+      'profitableTrades',
+      'averageProfit',
+      'averageLoss',
+      'averageHoldingMonths',
+      'largestDropPastYear',
+    ],
     check: checkStats,
   },
   portfolio: { keys: ['marketsHeld', 'shares'], check: checkPortfolio },
